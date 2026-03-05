@@ -92,18 +92,26 @@ export const api = {
       method: 'POST' as const,
       path: '/api/optimize' as const,
       input: z.object({
-        cropName: z.string(),
-        yield: z.coerce.number(),
-        presentPrice: z.coerce.number(),
-        futurePrice: z.coerce.number(),
-        costOfCultivation: z.coerce.number(),
-        landUsed: z.coerce.number(),
+        crops: z.array(z.object({
+          cropName: z.string(),
+          yield: z.coerce.number(),
+          presentPrice: z.coerce.number(),
+          futurePrice: z.coerce.number(),
+          costOfCultivation: z.coerce.number(),
+          landUsed: z.coerce.number(),
+        })),
       }),
       responses: {
         200: z.object({
-          netProfit: z.number(),
-          roi: z.number(),
-          npv: z.number(),
+          results: z.array(z.object({
+            cropName: z.string(),
+            netProfit: z.number(),
+            roi: z.number(),
+            npv: z.number(),
+          })),
+          totalNetProfit: z.number(),
+          totalRoi: z.number(),
+          totalNpv: z.number(),
         }),
       }
     }

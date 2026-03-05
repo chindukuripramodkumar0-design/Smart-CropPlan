@@ -97,21 +97,30 @@ export async function registerRoutes(
   app.post(api.optimization.calculate.path, async (req, res) => {
     try {
       const input = api.optimization.calculate.input.parse(req.body);
-      const revenue = input.yield * input.presentPrice * input.landUsed;
-      const netProfit = revenue - input.costOfCultivation;
-      const roi = (netProfit / input.costOfCultivation) * 100;
-      
-      // Simple NPV calculation with 10% discount rate over 5 years
-      const discountRate = 0.10;
-      let npv = -input.costOfCultivation;
-      for (let i = 1; i <= 5; i++) {
-        npv += netProfit / Math.pow(1 + discountRate, i);
-      }
+      const results = input.crops.map(crop => {
+        const revenue = crop.yield * crop.presentPrice * crop.landUsed;
+        const netProfit = revenue - crop.costOfCultivation;
+        const roi = (netProfit / crop.costOfCultivation) * 100;
+        
+        // Simple NPV calculation with 10% discount rate over 5 years
+        const discountRate = 0.10;
+        let npv = -crop.costOfCultivation;
+        for (let i = 1; i <= 5; i++) {
+          npv += netProfit / Math.pow(1 + discountRate, i);
+        }
+        return { cropName: crop.cropName, netProfit, roi, npv };
+      });
+
+      const totalNetProfit = results.reduce((sum, r) => sum + r.netProfit, 0);
+      const totalInvestment = input.crops.reduce((sum, c) => sum + c.costOfCultivation, 0);
+      const totalRoi = (totalNetProfit / totalInvestment) * 100;
+      const totalNpv = results.reduce((sum, r) => sum + r.npv, 0);
 
       res.json({
-        netProfit,
-        roi,
-        npv
+        results,
+        totalNetProfit,
+        totalRoi,
+        totalNpv
       });
     } catch (e) {
        if (e instanceof z.ZodError) {

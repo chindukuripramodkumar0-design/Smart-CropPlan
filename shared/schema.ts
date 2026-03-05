@@ -17,15 +17,10 @@ export const users = pgTable("users", {
 export const sessions = pgTable("sessions", {
   id: serial("id").primaryKey(),
   userId: integer("user_id").references(() => users.id).notNull(),
-  cropName: text("crop_name").notNull(),
-  yield: doublePrecision("yield").notNull(), // tonnes/acre
-  presentPrice: doublePrecision("present_price").notNull(), // ₹/tonne
-  futurePrice: doublePrecision("future_price").notNull(),
-  costOfCultivation: doublePrecision("cost_of_cultivation").notNull(),
-  landUsed: doublePrecision("land_used").notNull(),
-  netProfit: doublePrecision("net_profit").notNull(),
-  roi: doublePrecision("roi").notNull(),
-  npv: doublePrecision("npv").notNull(),
+  cropData: text("crop_data").notNull(), // JSON string of array of crops
+  totalNetProfit: doublePrecision("total_net_profit").notNull(),
+  totalRoi: doublePrecision("total_roi").notNull(),
+  totalNpv: doublePrecision("total_npv").notNull(),
   date: timestamp("date").defaultNow().notNull(),
 });
 
