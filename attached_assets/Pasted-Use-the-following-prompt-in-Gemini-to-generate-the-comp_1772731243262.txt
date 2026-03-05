@@ -1,0 +1,314 @@
+Use the following prompt in Gemini to generate the complete website:
+
+---
+
+Create a full-stack, modern, responsive website named **Smart Crop Planner** for Indian farmers.
+
+Tech Stack Requirements:
+
+* Frontend: HTML5, CSS3, JavaScript (Vanilla JS + Chart.js for graphs + AOS for animations)
+* Backend: Node.js with Express.js server
+* Optimization Engine: Python (PuLP library) integrated with Node backend
+* Database: MongoDB (store users, sessions, marketplace listings, community data)
+* Charts: Bar graphs, pie charts, line charts, animated counters
+* Currency: Indian Rupees (₹)
+* Must include 500+ Indian farming locations (towns & villages dataset JSON)
+* Include crop images (millets, pulses, wheat, rice, vegetables, fruits)
+* Include scroll animations: slide-up, fade-in, flip, shake, zoom
+* Professional human-designed UI (green earthy palette, modern glassmorphism cards, gradients)
+* Mobile-first responsive design
+
+---
+
+FEATURE MODULES TO IMPLEMENT:
+
+1. Authentication System
+
+* Secure login with email + password (hashed using bcrypt)
+* Registration page
+* Forgot/reset password
+* JWT-based authentication
+* Protected dashboard route
+
+---
+
+2. Farmer Dashboard
+   Form inputs:
+
+* Name
+* Age
+* Location (dropdown with 500+ Indian towns/villages dataset)
+* Land size (acres)
+* Water availability (liters/acre)
+* Labor availability (man-hours)
+
+Crop Input Section:
+
+* Crop name
+* Yield (tonnes/acre)
+* Present market price (₹/tonne)
+* Future predicted price (₹/tonne)
+* Cost of cultivation (₹/acre)
+* Land present value & future land value (inflation adjusted)
+
+---
+
+3. Optimization Engine (Python PuLP)
+   Objective: Maximize Net Profit
+
+Constraints:
+
+* Total land used ≤ available land
+* Water used ≤ available water
+* Labor used ≤ available labor
+
+Profit Formula:
+Revenue = Yield × Price × Area
+Net Profit = Revenue − Cost
+
+Also calculate:
+
+* ROI = (Net Profit / Investment) × 100
+* NPV using discounted cash flow
+* Inflation adjusted future values
+
+Return:
+
+* Optimal crop mix percentages
+* Projected income
+* ROI
+* NPV
+
+---
+
+4. Results Page
+   Display:
+
+* Pie chart: Crop mix %
+* Bar graph: Present vs Future Income
+* Line graph: 5-year projected income trend
+* Animated number counters
+* Profit, ROI, NPV cards
+
+Include crop images dynamically.
+
+---
+
+5. Farmer History
+   Store every session:
+
+* Inputs
+* Optimization results
+* ROI & NPV
+* Date
+
+Features:
+
+* Compare current vs previous plans
+* Export PDF (using jsPDF)
+* Export Excel (xlsx library)
+* Transaction history
+
+---
+
+6. Community Insights
+   Aggregate anonymized regional data.
+
+Show:
+
+* Average crop mix in region
+* Average ROI comparison
+* Water efficiency comparison
+* Profit trends
+
+Charts:
+
+* Regional bar graphs
+* Animated comparison charts
+
+---
+
+7. Gamification
+   Badges:
+
+* Top Profit Achiever
+* Water Saver
+* Sustainable Farming Champion
+
+Leaderboard:
+
+* Anonymous rankings
+* Profit-based ranking
+* Efficiency score
+
+Progress tracker:
+
+* Seasonal income growth line chart
+
+---
+
+8. AI-Powered Recommendations
+   Integrate:
+
+* Weather forecast API
+* Market trend API
+* Soil data dataset
+
+Provide:
+
+* Crop demand prediction
+* Price trend prediction
+* Personalized water-saving advice
+* Adaptive learning logic (store and refine recommendations)
+
+Example output:
+“Millets demand expected to increase 12% next season in Tamil Nadu.”
+
+---
+
+9. Government Schemes Section
+   Create dedicated navigation: “Government Schemes”
+
+Include:
+
+* PM-KISAN
+* PMFBY crop insurance
+* Soil Health Card scheme
+* Subsidy programs
+* State-specific schemes
+
+For each scheme:
+
+* Eligibility
+* Benefits
+* Deadlines
+* Direct official links
+* Downloadable forms
+
+Also:
+
+* Show impact of subsidy on projected net income
+
+Add:
+
+* Social media links (Twitter/X, YouTube, Facebook agriculture pages)
+* News articles related to farming
+* Location-based scheme filtering
+
+---
+
+10. Marketplace Integration
+    Allow farmers to:
+
+* List crops for sale
+* Add quantity & expected price
+* Upload crop images
+
+Features:
+
+* Buyer accounts
+* Secure messaging system
+* Real-time price trends chart
+* Demand indicators
+* Bulk selling group creation
+* Completed transactions history
+
+---
+
+11. Location Intelligence (500+ Places)
+    Include dataset of Indian agricultural towns/villages.
+
+For each location:
+
+* Suitable crops
+* Climate type
+* Soil type
+* Average rainfall
+* Why crop is beneficial in that region
+* Animated graphs of profitability trends
+* Present vs future land value (inflation adjusted)
+
+---
+
+12. Multi-language Support
+
+* English
+* Tamil / Hindi toggle
+  Dynamic text switching using JSON translation file.
+
+---
+
+13. Design Specifications
+
+* Earth green (#2E7D32), soil brown (#6D4C41), light cream background
+* Hero section with animated crop imagery
+* Smooth scrolling
+* Hover effects
+* Scroll-trigger animations (slide-up, flip, zoom, shake)
+* Clean navbar:
+  Home
+  Login
+  Dashboard
+  Results
+  History
+  Community
+  Achievements
+  AI Recommendations
+  Government Schemes
+  Marketplace
+  Support
+
+---
+
+14. Financial Modeling
+    Include:
+
+* Present value
+* Future value with inflation
+* ROI
+* NPV
+* 5-year projection chart
+
+All calculations must use Indian Rupees (₹).
+
+---
+
+15. Support Page
+
+* Contact form
+* FAQ
+* Helpline numbers
+* Email support
+
+---
+
+Backend Requirements:
+
+* REST API routes
+* Middleware authentication
+* Python child process execution for PuLP optimization
+* MongoDB schemas:
+  Users
+  Sessions
+  Marketplace
+  CommunityData
+  Schemes
+
+---
+
+Deliverables:
+
+* Complete folder structure
+* HTML pages
+* CSS styling
+* JavaScript logic
+* Node.js server code
+* Python optimization script
+* Sample dataset for 500+ Indian locations
+* README explaining how to run server
+
+The final website must look modern, professional, animated, farmer-friendly, and production-ready.
+
+Return complete working code.
+
+---
